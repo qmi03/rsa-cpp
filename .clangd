@@ -1,0 +1,31 @@
+# .clangd configuration aligned with P1204R0 Canonical Project Structure
+CompileFlags:
+  # Add common flags that support the canonical structure approach
+  Add:
+    - "-std=c++17"
+    - "-I./lib"
+# Style settings aligned with canonical recommendations
+Style:
+  AngledHeaders: [".*"]
+Diagnostics:
+  ClangTidy:
+    Add:
+      # - "readability-*" # General readability checks
+      # - "modernize-*" # Modern C++ practices
+      # - "modernize-use-trailing-return-type" # Commonly disabled
+    CheckOptions:
+      # Enforce naming conventions that match canonical recommendations
+      readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+      readability-identifier-naming.MacroDefinitionPrefix: "PROJECT_" # Replace with your project prefix
+      readability-identifier-naming.NamespaceCase: lower_case
+      # Additional style enforcement
+      readability-identifier-naming.ClassCase: CamelCase
+      readability-identifier-naming.FunctionCase: camelBack
+      readability-identifier-naming.VariableCase: camelBack
+      readability-identifier-naming.ParameterCase: camelBack
+# Completion settings
+Completion:
+  AllScopes: Yes # Include suggestions from non-visible scopes
+# Advanced options for working with canonical headers
+# Index:
+#   StandardLibrary: Yes # Index the standard library
