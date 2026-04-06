@@ -1,0 +1,10 @@
+.git
+.gitignore
+.direnv
+.envrc
+flake.lock
+bin/
+*.o
+test.cpp
+docs/
+digest.txt

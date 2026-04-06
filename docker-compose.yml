@@ -1,0 +1,8 @@
+services:
+  rsa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rsa-minimal
+    stdin_open: true
+    tty: true
